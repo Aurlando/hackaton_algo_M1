@@ -163,33 +163,6 @@ Mesures sur `qualite_6` (300 tentatives par graine, scores normalisés) :
 
 Les gloutons se sont comportés comme prévu : la valeur choisit directement l’objet lourd qui bloque la cible, tandis que la densité choisit les petits objets ex æquo et construit exactement le sac optimal de poids 10 et valeur 25.
 
-### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
-
-| Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---:|---:|
-| Uniforme | 19 / 900 | 0,021 |
-| Glouton par densité (T = 0) | 0 / 900 | 0,000 |
-| T = 0,05 | 401 / 900 | 0,446 |
-| T = 0,15 | 508 / 900 | 0,564 |
-| T = 0,30 | 311 / 900 | 0,346 |
-| T = 0,70 | 95 / 900 | 0,106 |
-| T = 2 | 38 / 900 | 0,042 |
-
-### Question 8 — courbe et analyse
-
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
-
-**Meilleur réglage essayé :** T = 0,15, avec 508 succès sur 900 tentatives (taux 0,564).
-
-**Explication de sa position :** à très faible température, le tirage privilégie trop fortement les objets à grand score et retombe souvent sur les gros objet A suivi d’objets incompatibles. À haute température, les objets deviennent presque équiprobables et perdent l’avantage du score. T = 0,15 conserve une préférence utile pour les bons objets tout en laissant à B, C et aux objets moins dominants assez de chances d’être tirés avant que la capacité ne soit épuisée.
-
----
-
-## 3. Partie 3 — trouver un réglage et le justifier
-
-Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
-
-…
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
