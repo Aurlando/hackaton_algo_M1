@@ -126,46 +126,62 @@ soit tombé dessus. Alors on répond INCONNU, pas NON.
 
 ### `qualite_6` : prévision AVANT exécution
 
-- Premier choix du glouton par valeur : … ; conséquence sur le remplissage : …
-- Premier choix du glouton par densité : … ; conséquence sur le remplissage : …
+- Premier choix du glouton par valeur : l’objet 0 `(9, 19)`, densité 19/9, mais il laisse trop peu de place pour atteindre efficacement la cible ; conséquence sur le remplissage : il échoue à atteindre V = 25.
+- Premier choix du glouton par densité : les cinq petits objets `(2, 5)` sont ex æquo, avec une densité 2,5 contre 2,111 pour l’objet 0 ; conséquence : ils remplissent exactement 10 kg pour une valeur de 25.
 
 ### Question 4 — notre tirage pondéré
 
-Comment nous calculons les probabilités, le cumul et le cas où les arrondis empêchent tout dépassement :
-
-…
+Pour chaque candidat i, on calcule d’abord m = max(qᵢ), puis aᵢ = exp((qᵢ-m)/T) et Pᵢ = aᵢ / Σ aⱼ. On tire u dans [0,1[, puis on parcourt les candidats par ordre croissant en ajoutant Pᵢ au cumul ; l’objet choisi est celui dont le cumul devient strictement supérieur à u. À cause des arrondis, le cumul affiché peut rester légèrement inférieur à 1 ou ne pas dépasser u en fin de liste ; on retombe alors sur le dernier candidat comme sécurité.
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
 | Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
-|---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+|---|---:|---:|---:|---:|
+| A | 1,7500 | 1,0000 | 0,5350 | 0,5350 |
+| B | 1,6667 | 0,4346 | 0,2325 | 0,7675 |
+| C | 1,6667 | 0,4346 | 0,2325 | 1,0000 |
 
-Somme des probabilités : … · Objet tiré pour u = 0,60 : …
+Somme des probabilités : 1,0000 · Objet tiré pour u = 0,60 : B (indice 1).
 
 ### Question 6 — vérification et mesures
 
 Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréquences observées et probabilités attendues) :
 
 | Objet | Probabilité attendue | Fréquence observée |
-|---|---|---|
-| A | … | … |
-| B | … | … |
-| C | … | … |
+|---|---:|---:|
+| A | 0,5350 | 0,5347 |
+| B | 0,2325 | 0,2319 |
+| C | 0,2325 | 0,2334 |
 
-Mesures sur `qualite_6` (scores normalisés) :
+Mesures sur `qualite_6` (300 tentatives par graine, scores normalisés) :
 
 | Politique | Succès / tentatives | Taux |
-|---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+|---|---:|---:|
+| Uniforme | 751 / 900 | 0,834 |
+| Glouton par valeur | 0 / 900 | 0,000 |
+| Glouton par densité | 900 / 900 | 1,000 |
 
-Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
+Les gloutons se sont comportés comme prévu : la valeur choisit directement l’objet lourd qui bloque la cible, tandis que la densité choisit les petits objets ex æquo et construit exactement le sac optimal de poids 10 et valeur 25.
 
-…
+### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
+
+| Réglage | Succès / tentatives (total des 3 graines) | Taux |
+|---|---:|---:|
+| Uniforme | 19 / 900 | 0,021 |
+| Glouton par densité (T = 0) | 0 / 900 | 0,000 |
+| T = 0,05 | 401 / 900 | 0,446 |
+| T = 0,15 | 508 / 900 | 0,564 |
+| T = 0,30 | 311 / 900 | 0,346 |
+| T = 0,70 | 95 / 900 | 0,106 |
+| T = 2 | 38 / 900 | 0,042 |
+
+### Question 8 — courbe et analyse
+
+![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+
+**Meilleur réglage essayé :** T = 0,15, avec 508 succès sur 900 tentatives (taux 0,564).
+
+**Explication de sa position :** à très faible température, le tirage privilégie trop fortement les objets à grand score et retombe souvent sur les gros objet A suivi d’objets incompatibles. À haute température, les objets deviennent presque équiprobables et perdent l’avantage du score. T = 0,15 conserve une préférence utile pour les bons objets tout en laissant à B, C et aux objets moins dominants assez de chances d’être tirés avant que la capacité ne soit épuisée.
 
 ---
 
@@ -178,7 +194,7 @@ Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise p
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---|---|
+|---|---:|---:|
 | Uniforme | … | … |
 | Glouton par densité (T = 0) | … | … |
 | T = 0,05 | … | … |

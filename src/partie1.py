@@ -3,6 +3,7 @@ import json
 import random
 from pathlib import Path
 
+
 # Dossier des instances = <racine du dépôt>/instances
 DOSSIER_INSTANCES = Path(__file__).resolve().parent.parent / "instances"
 
