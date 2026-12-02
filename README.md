@@ -250,14 +250,15 @@ Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et d
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
-
+| Kiady | ChatGPT (GPT-6) |  Expliquer les notions de tirage uniforme et de Softmax, aider au débogage et à la vérification des résultats | Partie 2 : « Du score au tirage » — fonctions  tentative_ponderee(), probabilites_softmax(),tentative_uniforme(),  normaliser(),premier_controle(), analyse_qualite_6(), question_5(), question_6(), mesures_qualite_6(), mesures_compromis_10()ecrire_csv() ; questions 4, 5 , 6 , 7 et 8 |
+|---|---|---|---|
+|---|---|---|---|
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
