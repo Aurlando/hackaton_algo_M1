@@ -230,20 +230,20 @@ Cochez une case :
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
 | Kiady | ChatGPT (GPT-6) |  Expliquer les notions de tirage uniforme et de Softmax, aider au débogage et à la vérification des résultats | Partie 2 : « Du score au tirage » — fonctions  tentative_ponderee(), probabilites_softmax(),tentative_uniforme(),  normaliser(),premier_controle(), analyse_qualite_6(), question_5(), question_6(), mesures_qualite_6(), mesures_compromis_10()ecrire_csv() ; questions 4, 5 , 6 , 7 et 8 |
-|---|---|---|---|
+| RANDRIAMAMPANDRY Roberson | Claude (Anthropic), via claude.ai| Comprendre l'énoncé, coder, déboguer, vérifier les resultats | src/partie1.py (valider, choisir, tentative, solveur_budget). |
 |---|---|---|---|
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
 1. …
-2. …
+2. Randriamampadry Roberson Nandrianina (https://claude.ai/share/1dfc9ac4-7d96-443d-b19b-b04a637acf85)
 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … | … | … | … |
+| Partie 1 : code (src/partie1.py) et README | Les fonctions valider, choisir, tentative, solveur_budget, taux_succes ; les tableaux et calculs (602/900, 188/206/208) | Chemin des instances corrigé après une FileNotFoundError ; commentaires reformulés pour mieux les comprendre ; phrases du README raccourcies et reformulées avec nos mots, surtout l'explication de INCONNU | Version avec chemin relatif instances/cours_3.json (elle plantait quand on lançait depuis src/) ; mention de la programmation dynamique (trop éloignée de ce que nous avons fait) |
 
 ### Comment nous avons vérifié
 
@@ -257,7 +257,7 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
+| RANDRIAMAMPANDRY Roberson Nandrianina | Partie 1 : src/partie1.py (valider, choisir, tentative, solveur_budget, taux_succes) ; |
 | … | … |
 | … | … |
 
