@@ -61,13 +61,19 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
 |---|---|---|---|---|
-| (1, 1, 0) | {A, B} | … | … | … |
-| (1, 0, 0) | {A} | … | … | … |
-| (0, 1, 1) | {B, C} | … | … | … |
+| (1, 1, 0) | {A, B} | 7 | 12 | refusé |
+| (1, 0, 0) | {A} | 4 | 7 | refusé |
+| (0, 1, 1) | {B, C} | 6 | 10 | accepté |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
-…
+Premier tirage : A, B ou C, chacun avec probabilité 1/3.
+
+-Si A est tiré (poids 4), il reste 2 de capacité : ni B ni C ne tient → échec.\
+-Si B est tiré (poids 3), il reste 3 : C tient, A (poids 4) non. Seul C → on obtient {B, C} → succès.\
+-Si C est tiré (poids 3), il reste 3 : B tient, A (poids 4) non. Seul C → on obtient {C, B} → succès.
+
+Donc P(succès) = 2/3 = 0,667.
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
@@ -79,22 +85,40 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Instance | Graine | Tentatives | Succès | Taux |
 |---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
+| `cours_3` | 101 | 300 | 188 | 0,627 |
+| `cours_3` | 202 | 300 | 206 | 0,687 |
+| `cours_3` | 303 | 300 | 208 | 0,693 |
+| **Total** | | 900 | 602 | 0,669 |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
-…
+
+Nous avions prédit 2/3 ≈ 0,667 : si on tire A en premier, on perd (il ne reste que 2 kg
+de place), et si on tire B ou C en premier, on gagne en prenant l'autre ensuite. Nous
+avons mesuré 602/900 = 0,669, soit un écart de 0,002 seulement. Le taux varie un peu
+d'une graine à l'autre (de 0,627 à 0,693) parce que c'est du hasard, mais sur 900
+tentatives la moyenne reste très proche de la théorie.
 
 Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, réponse obtenue, témoin éventuel) :
 
-…
+- `cours_3` (budget 300, graine 101) : réponse OUI, témoin [1, 2] (c'est {B, C}), trouvé
+  dès la 1re tentative.
+- `impossible_3` (V = 11, budget 300, graine 101) : réponse INCONNU, les 300 tentatives
+  ont été utilisées, aucun témoin.
+
 
 **Pourquoi le solveur renvoie-t-il `INCONNU` quand toutes les tentatives échouent ? Que peut-on conclure, et que ne peut-on pas conclure ?**
 
-…
+Une tentative au hasard ne teste qu'un seul sac parmi tous les sacs possibles. Si toutes
+nos tentatives échouent, on n'a pas tout essayé : une solution peut exister sans qu'on
+soit tombé dessus. Alors on répond INCONNU, pas NON.
+
+- Ce qu'on peut conclure : un OUI est sûr, parce que le sac trouvé a été vérifié.
+  Un INCONNU veut seulement dire « on n'a rien trouvé avec ce budget ».
+- Ce qu'on ne peut pas conclure : qu'il n'y a pas de solution. Sur `impossible_3`,
+  INCONNU est la bonne réponse (le maximum possible est 10, donc 11 est inatteignable),
+  mais le solveur ne le sait pas : il n'a fait que rater 300 fois. Pour affirmer NON, il
+  faudrait tout tester ou utiliser une méthode exacte.
 
 ---
 
