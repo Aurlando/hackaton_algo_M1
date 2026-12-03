@@ -21,7 +21,7 @@
 |---|---|
 | **Dépôt** | https://github.com/Aurlando/hackaton_algo_M1.git |
 | **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui  |
-| **Date du dernier commit** | 01-12-2026 |
+| **Date du dernier commit** | 03-12-2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -31,27 +31,76 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 | | |
 |---|---|
-| **Langage et version** | … |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | … |
-| **Tentatives par graine et par réglage** | … |
+| **Langage et version** | Python 3.13.15 |
+| **Bibliothèques utilisées** (et pourquoi) | Bibliothèque standard Python : `json` (lecture des instances `.json`), `random` (générateur pseudo-aléatoire), `math` (`exp` et `isclose` pour le softmax et les ex æquo), `csv` (lecture/écriture des `.csv`), `pathlib` et `os` (chemins de fichiers), `collections` (`Counter`, `defaultdict`). Bibliothèque externe : `matplotlib` 3.11.2 (tracé et export de `resultats/courbe_T.png` dans `src/courbe.py`). |
+| **Générateur pseudo-aléatoire** | `random.Random(seed)` de la bibliothèque standard Python (Mersenne Twister), instancié localement (`rng = random.Random(graine)`) au début de chaque appel à `solveur_budget`, `taux_succes`, `succes_pour_graine` et des vérifications de `src/partie2.py`. |
+| **Graines** | `101`, `202`, `303` (`GRAINES = (101, 202, 303)`) |
+| **Tentatives par graine et par réglage** | `300` tentatives par graine et par réglage (`TENTATIVES_PAR_GRAINE = 300`, soit 900 tentatives au total sur les 3 graines ; budget de `300` également pour `solveur_budget`). |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
-```
-…
+```bash
+# Partie 1 : validation, premier contrôle sur cours_3 et solveur à budget (cours_3, impossible_3)
+python src/partie1.py
+
+# Partie 2 : contrôles (cours_3, qualite_6), mesures (qualite_6, compromis_10) et génération de resultats/mesures.csv
+python src/partie2.py
+
+# Partie 3 : mesures sur compromis_10 et génération de resultats/compromis_10.csv
+python src/partie3.py
+
+# Courbe : génération de resultats/courbe_T.png à partir de resultats/mesures.csv
+python src/courbe.py
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
 
-```
-…
+```text
+.
+├── README.md                  # Compte-rendu
+├── .gitignore                 # Exclusions
+├── instances/                 # Instances
+│   ├── cours_3.json
+│   ├── impossible_3.json
+│   ├── qualite_6.json
+│   ├── compromis_10.json
+│   ├── correlee_12.json
+│   ├── correlee_24.json
+│   ├── correlee_48.json
+│   ├── independante_12.json
+│   ├── independante_24.json
+│   └── independante_48.json
+├── src/                       # Sources
+│   ├── partie1.py             # Uniforme
+│   ├── partie2.py             # Softmax
+│   ├── partie3.py             # Compromis
+│   └── courbe.py              # Graphique
+└── resultats/                 # Résultats
+    ├── mesures.csv            # Mesures
+    ├── compromis_10.csv       # Compromis
+    └── courbe_T.png           # Courbe
 ```
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
-…
+- **`resultats/mesures.csv`** (généré par `src/partie2.py`, utilisé par `src/courbe.py`, pour `qualite_6` et `compromis_10`) :
+  - `instance` : nom de l'instance testée (`qualite_6` ou `compromis_10`)
+  - `reglage` : nom du réglage (`uniforme`, `glouton_valeur`, `glouton_densite`, `softmax_0.05`, `softmax_0.15`, `softmax_0.30`, `softmax_0.70`, `softmax_2`)
+  - `strategie` : critère de sélection utilisé (`uniforme`, `valeur` ou `densite`)
+  - `temperature` : température T (`0` pour les gloutons, valeur positive pour le softmax, vide pour `uniforme`)
+  - `graine` : graine passée à `random.Random` (`101`, `202` ou `303`)
+  - `tentatives` : nombre de tentatives effectuées pour cette graine (`300`)
+  - `succes` : nombre de tentatives ayant retourné un témoin valide
+  - `taux` : taux de succès (`succes / tentatives`, formaté à 6 décimales)
+
+- **`resultats/compromis_10.csv`** (généré par `src/partie3.py`, spécifique à `compromis_10`) :
+  - `reglage` : nom du réglage (`uniforme`, `glouton_densite`, `softmax_0.05`, `softmax_0.15`, `softmax_0.30`, `softmax_0.70`, `softmax_2`)
+  - `critere` : critère utilisé (`densite`, ou vide pour `uniforme`)
+  - `T` : température T (`0` pour le glouton, valeur positive pour le softmax, vide pour `uniforme`)
+  - `graine` : graine passée à `random.Random` (`101`, `202` ou `303`)
+  - `tentatives` : nombre de tentatives effectuées pour cette graine (`300`)
+  - `succes` : nombre de tentatives ayant retourné un témoin valide
+  - `taux` : taux de succès (`succes / tentatives`)
 
 ---
 
@@ -69,17 +118,17 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 Premier tirage : A, B ou C, chacun avec probabilité 1/3.
 
--Si A est tiré (poids 4), il reste 2 de capacité : ni B ni C ne tient → échec.\
--Si B est tiré (poids 3), il reste 3 : C tient, A (poids 4) non. Seul C → on obtient {B, C} → succès.\
--Si C est tiré (poids 3), il reste 3 : B tient, A (poids 4) non. Seul C → on obtient {C, B} → succès.
+- Si A est tiré (poids 4), il reste 2 de capacité : ni B ni C ne tient → échec.
+- Si B est tiré (poids 3), il reste 3 : C tient, A (poids 4) non. Seul C → on obtient {B, C} → succès.
+- Si C est tiré (poids 3), il reste 3 : B tient, A (poids 4) non. Seul B → on obtient {C, B} → succès.
 
 Donc P(succès) = 2/3 = 0,667.
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
-- Représentation des objets, d'une décision x et d'un témoin : …
-- Ce que vérifie notre fonction de validation, dans quel ordre : …
-- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : …
+- **Représentation des objets, d'une décision x et d'un témoin :** les objets sont une liste de couples `(poids, valeur)`, indexés à partir de 0. Au lieu d'un vecteur de 0 et de 1, nous stockons une décision sous la forme d'une liste d'indices : ceux des objets pris (xᵢ = 1). Un témoin est simplement cette liste, une fois validée.
+- **Ce que vérifie notre fonction de validation, dans quel ordre :** `valider` fait trois contrôles et renvoie `False` dès qu'un échoue. D'abord, chaque indice doit être un entier compris entre 0 et n − 1. Ensuite, il ne doit pas y avoir de doublon. Enfin, le poids total doit être ≤ K et la valeur totale ≥ V.
+- **Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête :** la tentative part du sac vide (aucun objet, poids 0, valeur 0). À chaque étape, elle teste d'abord si la valeur atteint V : si oui, elle renvoie le sac après l'avoir validé. Sinon, elle liste les candidats, c'est-à-dire les objets pas encore pris qui tiennent encore dans la capacité restante. Si la liste est vide, elle s'arrête et renvoie `None`. Sinon, `choisir` tire un candidat uniformément avec un seul `rng.random()`, et nous l'ajoutons au sac en mettant à jour le poids et la valeur. Une nouvelle tentative repart toujours du sac vide.
 
 ### Premier contrôle
 
@@ -131,7 +180,7 @@ soit tombé dessus. Alors on répond INCONNU, pas NON.
 
 ### Question 4 — notre tirage pondéré
 
-Pour chaque candidat i, on calcule d’abord m = max(qᵢ), puis aᵢ = exp((qᵢ-m)/T) et Pᵢ = aᵢ / Σ aⱼ. On tire u dans [0,1[, puis on parcourt les candidats par ordre croissant en ajoutant Pᵢ au cumul ; l’objet choisi est celui dont le cumul devient strictement supérieur à u. À cause des arrondis, le cumul affiché peut rester légèrement inférieur à 1 ou ne pas dépasser u en fin de liste ; on retombe alors sur le dernier candidat comme sécurité.
+Pour chaque candidat i, on calcule d’abord m = max(qᵢ), puis aᵢ = exp((qᵢ-m)/T) et Pᵢ = aᵢ / Σ aⱼ. On tire u dans `[0, 1[`, puis on parcourt les candidats par ordre croissant en ajoutant Pᵢ au cumul ; l’objet choisi est celui dont le cumul devient strictement supérieur à u. À cause des arrondis, le cumul affiché peut rester légèrement inférieur à 1 ou ne pas dépasser u en fin de liste ; on retombe alors sur le dernier candidat comme sécurité.
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
@@ -235,7 +284,7 @@ Tableau ou fichier CSV de référence : …
 
 En deux phrases : quelle partie du tirage serait réutilisable pour choisir le prochain token d'un modèle de langage, et d'où proviendraient alors les scores ?
 
-…
+Le tirage softmax avec température serait réutilisable tel quel : on calcule les probabilités à partir des scores, puis on tire un token au hasard avec un seul nombre u, comme nous l'avons fait pour choisir un objet. Les scores ne viendraient plus de la densité d'un objet mais du modèle de langage lui-même, qui donne un score (appelé « logit ») à chaque token possible selon le texte déjà écrit.
 
 ---
 
@@ -243,7 +292,13 @@ En deux phrases : quelle partie du tirage serait réutilisable pour choisir le p
 
 Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
 
-…
+Il n'y a pas de meilleure stratégie dans tous les cas : tout dépend de l'instance.
+
+- **Sur `qualite_6`**, le glouton par densité est le meilleur : 900/900 (100 %), contre 751/900 (83,4 %) pour l'uniforme. Le glouton par valeur échoue totalement (0/900), car il prend d'abord le gros objet (9, 19) et n'a plus de place ensuite.
+- **Sur `compromis_10`**, le glouton par densité échoue lui aussi (0/900), car il choisit toujours l'objet A, qui bloque le sac. L'uniforme est faible (20/900, soit 2,2 %), car il tire trop souvent les objets D inutiles.
+- **Le meilleur réglage est le softmax à T = 0,15 : 503/900 (55,9 %)**, soit environ 25 fois mieux que l'uniforme. Il garde assez de hasard pour éviter le piège A, tout en préférant les bons objets B et C aux objets D.
+
+En résumé : le glouton est excellent quand le meilleur score mène vraiment à la solution, mais il peut échouer à chaque fois quand le meilleur score est un piège. L'uniforme est trop dispersé. Une température modérée (ici T = 0,15) offre le meilleur compromis, et son réglage doit être trouvé par la mesure, instance par instance.
 
 ---
 
@@ -262,7 +317,7 @@ Cochez une case :
 |---|---|---|---|
 | RANAIVOARIMANANA Kiady Harivelo | ChatGPT (GPT-6) |  Expliquer les notions de tirage uniforme et de Softmax, aider au débogage et à la vérification des résultats |  src/partie2.py  ( tentative_ponderee, probabilites_softmax,tentative_uniforme,  normaliser,premier_controle, analyse_qualite_6, question_5, question_6, mesures_qualite_6, mesures_compromis_10 , ecrire_csv) |
 | RANDRIAMAMPANDRY Roberson | Claude (Anthropic), via claude.ai| Comprendre l'énoncé, coder, déboguer, vérifier les resultats | src/partie1.py (valider, choisir, tentative, solveur_budget). |
-|---|---|---|---|
+| RAZANADAMBO Harinony Aurlando | Claude (Anthropic), via claude.ai | Comprendre (surtout), coder, vérifier les résultats, faire les démarches (dépôt, rendu) | src/partie3.py, src/courbe.py, Questions 7 et 8, sections 5 (Lien avec l'IA) et 6 (Conclusion) du README |
 
 ### Principales invites (prompts)
 
@@ -270,7 +325,7 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 
 1. Randriamampadry Roberson Nandrianina (https://claude.ai/share/1dfc9ac4-7d96-443d-b19b-b04a637acf85)
 2. Kiady , https://chatgpt.com/c/6b114f18-330c-83ea-9f06-f54431fc43df
-3. …
+3. Aurlando, https://claude.ai/share/a1136bbe-23b8-455e-81a7-ac46fe940c3d
 
 ### Ce que nous avons fait des réponses
 
@@ -278,13 +333,21 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 |---|---|---|---|
 | Partie 1 : code (src/partie1.py) et README | Les fonctions valider, choisir, tentative, solveur_budget, taux_succes ; les tableaux et calculs (602/900, 188/206/208) | Chemin des instances corrigé après une FileNotFoundError ; commentaires reformulés pour mieux les comprendre ; phrases du README raccourcies et reformulées avec nos mots, surtout l'explication de INCONNU | Version avec chemin relatif instances/cours_3.json (elle plantait quand on lançait depuis src/) ; mention de la programmation dynamique (trop éloignée de ce que nous avons fait) |
 | Partie2|Les formules de calcul des scores par valeur et densité, ainsi que le principe de sélection Softmax. | Les réponses ont été ajustées et intégrées à notre programme Python afin de répondre aux exigences de l’exercice. Nous avons également réalisé des tests pour vérifier le fonctionnement du programme et comparer les différentes stratégies| Nous n’avons pas rejeté de réponse, car les suggestions reçues nous ont servi de base pour avancer dans notre travail|
-| … | … | … | … |
+| Partie 3 et courbe (src/partie3.py, src/courbe.py) | Le principe de mesure : mêmes graines (101, 202, 303), 300 tentatives par graine, une ligne par réglage et par graine dans le CSV ; le tracé de la courbe avec échelle logarithmique | Code adapté à notre organisation de dépôt (chemins, noms de fichiers) ; explications du tableau « A tiré en premier / bon objet au 2e tirage » reformulées avec nos mots pour bien les comprendre | Aucune réponse rejetée en entier |
+| Sections 5 et 6 du README | Les idées générales : le softmax réutilisable pour choisir un token, et la conclusion en 3 points | Phrases raccourcies et simplifiées ; tous les chiffres remplacés ou vérifiés avec nos tableaux (751/900, 900/900, 20/900, 503/900) | Aucune |
+
 
 ### Comment nous avons vérifié
 
-Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une erreur ou limite repérée dans une réponse d'IA, ou dites qu'il n'y en a pas eu.
+Nous avons travaillé chacun de notre côté (partie 1, partie 2, partie 3), puis nous avons rassemblé le tout et vérifié ensemble que les résultats étaient cohérents. Nous avons utilisé trois méthodes :
 
-…
+- **Calculs à la main** : la probabilité de succès sur `cours_3` (2/3), les probabilités softmax de la question 5, et pour `compromis_10` la probabilité de tirer A, puis B ou C, puis le bon objet au deuxième tirage.
+- **Comparaison avec la théorie** : nous avons comparé nos mesures aux valeurs calculées. Sur `cours_3`, 602/900 (0,669) pour 2/3 attendu. Sur le tirage pondéré, les fréquences observées sont proches des probabilités attendues (par exemple 0,5347 observé pour 0,5350 attendu pour l'objet A).
+- **Relecture croisée** : chacun a relu le code des autres, ce qui a permis de repérer des incohérences entre nos fichiers.
+
+**Erreur repérée dans une réponse d'IA :** en comparant nos mesures à notre théorie, nous avons vu des écarts : 401 succès au lieu de 343 pour T = 0,05, et 311 au lieu de 392 pour T = 0,30. Nous avons cherché l'origine de ces écarts et trouvé une vraie erreur dans la fonction `normaliser` de `partie2.py` (code généré avec l'aide d'une IA) : elle divisait chaque score par le maximum (`q / max`), alors que l'énoncé demande la normalisation min-max, `(q − min) / (max − min)`. Sur `compromis_10`, les deux formules ne donnent pas les mêmes scores : avec min-max, les objets D (densité 1/3) passent à 0, alors qu'avec `q / max` ils gardent un score non nul. Cela change les probabilités du softmax et donc tous les taux mesurés. Nous avons corrigé la fonction, relancé toutes les mesures et régénéré le CSV et la courbe. Après correction, nos mesures (341, 503, 390 succès) sont de nouveau proches des valeurs calculées à la main (343, 509, 392).
+
+Nous avons aussi corrigé d'autres incohérences plus petites entre nos fichiers (partie 1, partie 2 et courbe) et nous avons relancé tout le code avant de rendre. Cette erreur nous a montré qu'il ne faut jamais faire confiance au code d'une IA sans le vérifier : nos calculs à la main nous ont permis de la détecter.
 
 ---
 
@@ -294,7 +357,7 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 |---|---|
 | RANDRIAMAMPANDRY Roberson Nandrianina | Partie 1 : src/partie1.py (valider, choisir, tentative, solveur_budget, taux_succes) ; |
 | RANAIVOARIMANANA Kiady Harivelo  | Partie 2 : src/partie2.py tentative_ponderee(), probabilites_softmax(), tentative_uniforme() et normaliser() |
-| … | … |
+| RAZANADAMBO Harinony Aurlando | Partie 3 : src/partie3.py (réglages et mesures sur compromis_10) et src/courbe.py (courbe du taux de succès en fonction de T) ; rédaction des sections 5 (Lien avec l'IA) et 6 (Conclusion) ; mise en place du dépôt GitHub et du rendu |
 
 ---
 
@@ -302,7 +365,8 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-…
+- Le cours (présentation) du professeur : https://docs.google.com/presentation/d/1uvuajwFhHwsw49rRsZfw-dIH1RcM3XYU/edit?slide=id.p1#slide=id.p1
+- L'énoncé et le dépôt du sujet : github.com/AndryRAB/hackathon-sac-a-dos
 
 ---
 
@@ -310,6 +374,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RANAIVOARIMANANA Kiady Harivelo | 03-12-2026 |
+| RANDRIAMAMPANDRY Roberson Nandrianina | 03-12-2026 |
+| RAZANADAMBO Harinony Aurlando | 03-12-2026 |
