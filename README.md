@@ -163,28 +163,59 @@ Mesures sur `qualite_6` (300 tentatives par graine, scores normalisés) :
 
 Les gloutons se sont comportés comme prévu : la valeur choisit directement l’objet lourd qui bloque la cible, tandis que la densité choisit les petits objets ex æquo et construit exactement le sac optimal de poids 10 et valeur 25.
 
+---
+
+## 3. Partie 3 — trouver un réglage et le justifier
+
+Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
+
+Dans `compromis_10`, un seul ensemble atteint la cible : {B, C}, de poids 6 et de valeur 10. Il faut donc tirer B puis C, ou C puis B. L'objet A est un piège : il a la meilleure densité, mais il pèse 4. Quand A est pris, il reste 2 de capacité et plus aucun objet ne peut entrer.
+
+- **Si le tirage favorise presque toujours le plus grand score :** on prend A presque à chaque fois, et la tentative échoue. Le glouton (T = 0) prend toujours A, donc il ne peut jamais réussir.
+- **Si les dix objets sont presque équiprobables :** au premier tirage, B ou C sort 2 fois sur 10. Au deuxième tirage, il reste 8 candidats (l'autre bon objet et les 7 objets D de valeur 1), et le bon objet sort 1 fois sur 8. La probabilité de succès est donc 2/10 × 1/8 = 2,5 %.
+
+Il faut un compromis : assez de hasard pour ne pas tomber sur A, mais assez de préférence pour éviter les objets D.
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---:|---:|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+|---|---|---|
+| Uniforme | 20 / 900 | 2,2 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0,0 % |
+| T = 0,05 | 341 / 900 | 37,9 % |
+| T = 0,15 | 503 / 900 | 55,9 % |
+| T = 0,30 | 390 / 900 | 43,3 % |
+| T = 0,70 | 121 / 900 | 13,4 % |
+| T = 2 | 42 / 900 | 4,7 % |
+
+Ces valeurs viennent de `resultats/mesures.csv` (somme des 3 graines pour chaque réglage). Les scores sont les densités normalisées par min-max.
 
 ### Question 8 — courbe et analyse
 
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+![Taux de succès en fonction de T](resultats/courbe_T.png)
 
-**Meilleur réglage essayé :** …
+**Meilleur réglage essayé :** T = 0,15, avec 503 succès sur 900 (55,9 %). C'est environ 25 fois mieux que l'uniforme (2,2 %). Le glouton ne réussit jamais (0 %).
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+Une tentative réussit seulement si les deux premiers tirages sont bons : B ou C d'abord, puis l'autre. Le taux de succès est donc le produit de deux probabilités. Voici leur valeur exacte, calculée avec la formule du softmax :
+
+| Réglage | A tiré en premier | B ou C tiré en premier | Bon objet au 2e tirage | Succès calculé |
+|---|---|---|---|---|
+| Uniforme | 10 % | 20 % | 12,5 % | 2,5 % |
+| T = 0,05 | 62 % | 38 % | 100 % | 38 % |
+| T = 0,15 | 42 % | 57 % | 99 % | 56,5 % |
+| T = 0,30 | 35 % | 57 % | 77 % | 43,6 % |
+| T = 0,70 | 22 % | 41 % | 35 % | 14,4 % |
+| T = 2 | 14 % | 27 % | 19 % | 5,0 % |
+
+*Premier tirage.* A a le meilleur score, donc il est tiré souvent quand T est petit. À T = 0,05, A sort 62 % du temps, et la tentative est perdue. Quand T augmente, B et C (score 0,94, proche de celui de A) sont tirés plus souvent. À T = 0,15, B ou C sort 57 % du temps.
+
+*Deuxième tirage.* Après un objet de poids 3, A n'est plus admissible, car il ne rentre plus dans le sac. Il reste C et les 7 objets D. C a un score de 0,94 et les D un score de 0. Avec T petit, C est presque toujours choisi (99 % à T = 0,15). Quand T augmente, les D prennent la place : C n'est choisi que 77 % du temps à T = 0,30, puis 35 % à T = 0,70.
+
+*Conclusion.* Quand T diminue, le premier tirage devient mauvais (on prend A). Quand T augmente, le deuxième tirage devient mauvais (on prend un D). Le sommet de la courbe est entre les deux. À T = 0,30, le premier tirage est aussi bon qu'à T = 0,15 (57 %), mais le deuxième est moins bon (77 % contre 99 %). À T = 0,05, c'est l'inverse. T = 0,15 est le meilleur réglage essayé parce que ses deux tirages sont bons en même temps.
+
+Les mesures (503, 390, 341…) sont proches des valeurs calculées (56,5 % ≈ 509 sur 900, 43,6 % ≈ 392, 38 % ≈ 343). Les petits écarts viennent du hasard.
 
 ---
 

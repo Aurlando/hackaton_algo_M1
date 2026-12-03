@@ -4,31 +4,29 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from partie1 import (charger, tentative, solveur_budget, taux_succes,
-                     GRAINES, TENTATIVES_PAR_GRAINE, BUDGET)
+from partie1 import (charger, tentative, solveur_budget, taux_succes, GRAINES, TENTATIVES_PAR_GRAINE, BUDGET)
 from partie1 import choisir as choisir_uniforme
 
 DOSSIER_RESULTATS = Path(__file__).resolve().parent.parent / "resultats"
 
 # Réglages mesurés : (nom lisible, stratégie, température)
 REGLAGES_QUALITE_6 = [
-    ("uniforme",        "uniforme", None),
-    ("glouton_valeur",  "valeur",   0),
+    ("uniforme", "uniforme", None),
+    ("glouton_valeur", "valeur",   0),
     ("glouton_densite", "densite",  0),
 ]
 REGLAGES_COMPROMIS_10 = [
-    ("uniforme",        "uniforme", None),
+    ("uniforme", "uniforme", None),
     ("glouton_densite", "densite",  0),
-    ("softmax_0.05",    "densite",  0.05),
-    ("softmax_0.15",    "densite",  0.15),
-    ("softmax_0.30",    "densite",  0.30),
-    ("softmax_0.70",    "densite",  0.70),
-    ("softmax_2",       "densite",  2),
+    ("softmax_0.05", "densite",  0.05),
+    ("softmax_0.15", "densite",  0.15),
+    ("softmax_0.30", "densite",  0.30),
+    ("softmax_0.70", "densite",  0.70),
+    ("softmax_2", "densite",  2),
 ]
 
 
 def qualites(objets, critere):
-    """Score de chaque objet : 'valeur' -> v ; 'densite' -> v / w."""
     scores = []
     for poids, valeur in objets:
         if critere == "valeur":
@@ -41,8 +39,6 @@ def qualites(objets, critere):
 
 
 def normaliser(scores):
-    """Normalisation min-max (énoncé) : ramène les scores dans [0, 1].
-    Si tous les scores sont égaux, on leur donne la même valeur, 1."""
     mini, maxi = min(scores), max(scores)
     if maxi == mini:
         return [1.0 for _ in scores]
@@ -50,7 +46,6 @@ def normaliser(scores):
 
 
 def probabilites_softmax(candidats, scores, T):
-    """Softmax : probabilités des candidats, dans l'ordre de `candidats`."""
     maximum = max(scores[i] for i in candidats)
     a = [math.exp((scores[i] - maximum) / T) for i in candidats]
     total = sum(a)
@@ -58,7 +53,6 @@ def probabilites_softmax(candidats, scores, T):
 
 
 def choisir_pondere(candidats, scores, T, rng):
-    """Q4 : glouton si T == 0, softmax si T > 0. Un seul tirage de u par choix."""
     if not candidats:
         return None
     if T < 0:
@@ -66,8 +60,7 @@ def choisir_pondere(candidats, scores, T, rng):
 
     if T == 0:   
         meilleur = max(scores[i] for i in candidats)
-        meilleurs = [i for i in candidats
-                     if math.isclose(scores[i], meilleur, abs_tol=1e-12)]
+        meilleurs = [i for i in candidats if math.isclose(scores[i], meilleur, abs_tol=1e-12)]
         return rng.choice(meilleurs)
 
     probas = probabilites_softmax(candidats, scores, T)
@@ -79,23 +72,18 @@ def choisir_pondere(candidats, scores, T, rng):
             return i
     return candidats[-1]                  
 
-def succes_pour_graine(objets, K, V, strategie, T, graine,
-                       nb=TENTATIVES_PAR_GRAINE):
-    """Nombre de succès sur `nb` tentatives, avec un générateur neuf (graine)."""
+def succes_pour_graine(objets, K, V, strategie, T, graine, nb=TENTATIVES_PAR_GRAINE):
     rng = random.Random(graine)
     if strategie == "uniforme":
         choix = choisir_uniforme
     else:
         scores = normaliser(qualites(objets, strategie))   
         choix = lambda candidats, r: choisir_pondere(candidats, scores, T, r)
-    return sum(tentative(objets, K, V, rng, choix) is not None
-               for _ in range(nb))
+    return sum(tentative(objets, K, V, rng, choix) is not None for _ in range(nb))
 
 
 def mesurer(objets, K, V, strategie, T=0):
-    """Total des succès et des tentatives sur les 3 graines."""
-    succes = sum(succes_pour_graine(objets, K, V, strategie, T, g)
-                 for g in GRAINES)
+    succes = sum(succes_pour_graine(objets, K, V, strategie, T, g) for g in GRAINES)
     return succes, len(GRAINES) * TENTATIVES_PAR_GRAINE
 
 def premier_controle():
@@ -112,8 +100,7 @@ def premier_controle():
 
     for nom in ("cours_3", "impossible_3"):
         objets, K, V = charger(nom)
-        print(f"{nom} (budget {BUDGET}) :",
-              solveur_budget(objets, K, V, BUDGET, GRAINES[0]))
+        print(f"{nom} (budget {BUDGET}) :", solveur_budget(objets, K, V, BUDGET, GRAINES[0]))
 
 
 def analyse_qualite_6():
@@ -193,8 +180,7 @@ def ecrire_csv():
     chemin = DOSSIER_RESULTATS / "mesures.csv"
     with open(chemin, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["instance", "reglage", "strategie", "temperature",
-                    "graine", "tentatives", "succes", "taux"])
+        w.writerow(["instance", "reglage", "strategie", "temperature", "graine", "tentatives", "succes", "taux"])
         for instance, reglages in (("qualite_6", REGLAGES_QUALITE_6),
                                    ("compromis_10", REGLAGES_COMPROMIS_10)):
             objets, K, V = charger(instance)
@@ -206,7 +192,6 @@ def ecrire_csv():
                                 graine, TENTATIVES_PAR_GRAINE, s,
                                 f"{s / TENTATIVES_PAR_GRAINE:.6f}"])
     print(f"\nCSV ecrit : {chemin}")
-
 
 if __name__ == "__main__":
     premier_controle()
