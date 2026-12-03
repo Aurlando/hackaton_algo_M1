@@ -229,20 +229,22 @@ Cochez une case :
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| Kiady | ChatGPT (GPT-6) |  Expliquer les notions de tirage uniforme et de Softmax, aider au débogage et à la vérification des résultats | Partie 2 : « Du score au tirage » — fonctions  tentative_ponderee(), probabilites_softmax(),tentative_uniforme(),  normaliser(),premier_controle(), analyse_qualite_6(), question_5(), question_6(), mesures_qualite_6(), mesures_compromis_10()ecrire_csv() ; questions 4, 5 , 6 , 7 et 8 |
+| Kiady | ChatGPT (GPT-6) |  Expliquer les notions de tirage uniforme et de Softmax, aider au débogage et à la vérification des résultats | Partie 2 : « Du score au tirage » — fonctions  tentative_ponderee(), probabilites_softmax(),tentative_uniforme(),  normaliser(),premier_controle(), analyse_qualite_6(), question_5(), question_6(), mesures_qualite_6(), mesures_compromis_10()ecrire_csv() ; questions 4, 5 ,6 |
 |---|---|---|---|
 |---|---|---|---|
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
+1. Kiady , https://chatgpt.com/c/6b114f18-330c-83ea-9f06-f54431fc43df
 2. …
 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
+| Kiady | Les formules de calcul des scores par valeur et densité, ainsi que le principe de sélection Softmax. | Les réponses ont été ajustées et intégrées à notre programme Python afin de répondre aux exigences de l’exercice. Nous avons également réalisé des tests pour vérifier le fonctionnement du programme et comparer les différentes stratégies| Nous n’avons pas rejeté de réponse, car les suggestions reçues nous ont servi de base pour avancer dans notre travail|
+| … | … | … | … |
 | … | … | … | … |
 
 ### Comment nous avons vérifié
@@ -257,7 +259,7 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
+| Kiady | Resolution de la partie 2 de l'exercice et développement des fonctions tentative_ponderee(), probabilites_softmax(), tentative_uniforme() et normaliser(). Réalisation des tests des questions 4, 5 et 6, comparaison des stratégies et analyse des résultats sur les instances qualite_6 et compromis_10.
 | … | … |
 | … | … |
 
